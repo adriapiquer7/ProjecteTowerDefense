@@ -23,6 +23,9 @@ public class PlantaBaseBehaviour : MonoBehaviour
     private float _tempsTranscurrit;
 
     public static event Action<Vector3> OnDead;
+    public static event Action<int> OnSolesGenerados;
+
+    private int _soles;
 
     private void Awake()
     {
@@ -39,6 +42,7 @@ public class PlantaBaseBehaviour : MonoBehaviour
         _spriteRenderer.sprite = _sprite;
         _forçaDispar=info.forçaDispar; //velocitat a la que surt la bola
         _prefabBala=info.Bala;
+        _soles = info.Soles;
     }
 
     void OnTriggerEnter2D(Collider2D collision)
@@ -54,6 +58,15 @@ public class PlantaBaseBehaviour : MonoBehaviour
     void Update()
     {
         _tempsTranscurrit+=Time.deltaTime;
+        if (_soles > 0)
+        {
+            if (_tempsTranscurrit >= _velocitat)
+            {
+                _tempsTranscurrit = 0;
+                OnSolesGenerados?.Invoke(_soles);
+            }
+            return;
+        }
         if(_prefabBala == null)
             return;
         if (_tempsTranscurrit >= _velocitat && _zombies.Count > 0)
