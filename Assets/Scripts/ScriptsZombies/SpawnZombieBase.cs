@@ -10,20 +10,23 @@ public class SpawnZombieBase : MonoBehaviour
     [SerializeField]
     private Tilemap _tilemap;
 
+     [SerializeField]
+     private Ronda _ronda;
+
     [SerializeField] private ZombieScripts _prefabZombie;
     [SerializeField] private SOZombiesItems[] _zombies;
 
     [SerializeField] private ZombieScripts[] _zombiRonda;
 
-    [SerializeField] private int _zombieMax = 20;
+    private int _zombieMax;
 
     public int _contZombie = 0;
 
-    public int _totalZombie = 30;
+    public int _totalZombie;
 
     private float _time = 0;
 
-    public float _tempsEntreZombies = 20f;
+    public float _tempsEntreZombies;
 
     private Vector3Int posicio;
 
@@ -90,6 +93,11 @@ public class SpawnZombieBase : MonoBehaviour
 
     void Start()
     {
+
+        _zombieMax = _ronda._maxZombie;
+        _totalZombie = _ronda.TotalZombie;
+        _tempsEntreZombies = _ronda.TempsEntreZombie;
+
         StartCoroutine(GenerarZombiesRutina());
         _textEnemigos.text = "Enemigos eliminados:"+ _totalZombie;
     }

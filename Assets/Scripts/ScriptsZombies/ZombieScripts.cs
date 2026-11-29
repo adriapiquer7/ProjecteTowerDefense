@@ -45,7 +45,17 @@ public class ZombieScripts : MonoBehaviour
         {
             Console.WriteLine("Es un pajaro");
             _rigidbody2D.linearVelocityX = -_velocitat;
+
+            PlantaBaseBehaviour pajaro = collision.gameObject.GetComponent<PlantaBaseBehaviour>();
+            while(pajaro != null)
+            {
+                
+                pajaro.HacerDano(_dany);
+
+            }
         }
+
+        
     }
 
     void OnCollisionExit2D(Collision2D collision)

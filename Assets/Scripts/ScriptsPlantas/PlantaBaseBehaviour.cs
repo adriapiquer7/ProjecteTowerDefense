@@ -6,6 +6,10 @@ public class PlantaBaseBehaviour : MonoBehaviour
 {
     [SerializeField]
     public string _nom;
+
+    [SerializeField]
+    private float _vida;
+
     [SerializeField]
     private float _dany;
     [SerializeField]
@@ -77,4 +81,17 @@ public class PlantaBaseBehaviour : MonoBehaviour
         }
     }
 
+    public void HacerDano(float dany)
+    {
+        
+        _vida -= dany;
+
+        if(_vida <= 0)
+        {
+            
+            Destroy(gameObject);
+        }
+
+    }
+    
 }
