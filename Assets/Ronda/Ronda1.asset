@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30e04cae92c51974ab92deebfa37ea34, type: 3}
   m_Name: Ronda1
   m_EditorClassIdentifier: Assembly-CSharp::Ronda
-  _rondaId: 0
-  _totalZombie: 0
-  _maxZombie: 0
-  _tempsEntreZombies: 0
+  _rondaId: 1
+  _totalZombie: 30
+  _maxZombie: 10
+  _tempsEntreZombies: 3
