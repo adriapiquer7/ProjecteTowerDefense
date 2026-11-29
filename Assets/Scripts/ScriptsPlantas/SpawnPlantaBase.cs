@@ -178,8 +178,6 @@ public class SpawnPlantaBase : MonoBehaviour
 
     public void SetMoney(int dataMoney)
     {
-        
         _money = dataMoney;
-
     }
 }
