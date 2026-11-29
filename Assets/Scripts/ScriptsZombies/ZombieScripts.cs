@@ -13,6 +13,15 @@ public class ZombieScripts : MonoBehaviour
     [SerializeField]
     private float _velocitat;
 
+    [SerializeField]
+    private float _tempsEntreAtacs = 1f;
+
+    private float _tempsAtac;
+
+    private bool _atacant = false;
+
+    private PlantaBaseBehaviour _objectiu;
+
     private float _dany;
 
     private Sprite _sprite;
@@ -39,6 +48,24 @@ public class ZombieScripts : MonoBehaviour
         _rigidbody2D.linearVelocityX = -_velocitat;
     }
 
+    void Update()
+    {
+        
+        if(_atacant && _objectiu != null)
+        {
+
+            if (_tempsAtac >= _tempsEntreAtacs)
+            {
+                _tempsAtac = 0;
+                _objectiu.HacerDano(_dany);
+            }
+
+        }
+
+        _tempsAtac += Time.deltaTime;
+
+    }
+
     void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.layer == LayerMask.NameToLayer("Pajaros"))
@@ -47,10 +74,14 @@ public class ZombieScripts : MonoBehaviour
             _rigidbody2D.linearVelocityX = -_velocitat;
 
             PlantaBaseBehaviour pajaro = collision.gameObject.GetComponent<PlantaBaseBehaviour>();
-            while(pajaro != null)
+            
+            if (pajaro != null)
             {
                 
-                pajaro.HacerDano(_dany);
+                _objectiu = pajaro;
+                _atacant = true;
+                _tempsAtac = 0;
+                _rigidbody2D.linearVelocityX = 0;
 
             }
         }
@@ -63,7 +94,10 @@ public class ZombieScripts : MonoBehaviour
         if (collision.gameObject.layer == LayerMask.NameToLayer("Pajaros"))
         {
             Console.WriteLine("Ya no es un pajaro");
-            _rigidbody2D.linearVelocityX = -_velocitat;   
+            _objectiu = null;
+            _atacant = false;
+            _rigidbody2D.linearVelocityX = -_velocitat;  
+
         }
     }
 

@@ -474,7 +474,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 657, y: -569}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &232386636
@@ -520,7 +520,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 232386637}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1161135155}
+        m_TargetAssemblyTypeName: SaveLoadJuego, Assembly-CSharp
+        m_MethodName: Save
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &232386637
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1011,8 +1023,65 @@ MonoBehaviour:
   _tempsEntreZombies: 20
   _hasGuanyat: {fileID: 52188357}
   _textEnemigos: {fileID: 272538826}
-  _hasPerdut: {fileID: 0}
-  z: {fileID: 0}
+  _hasPerdut: {fileID: 1265130154}
+  z: {fileID: 1899324257}
+--- !u!1001 &775427698
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3093107964784723749, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
+      propertyPath: m_Name
+      value: ZombieBase
+      objectReference: {fileID: 0}
+    - target: {fileID: 4541322926184893718, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 211.94193
+      objectReference: {fileID: 0}
+    - target: {fileID: 4541322926184893718, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 265.87897
+      objectReference: {fileID: 0}
+    - target: {fileID: 4541322926184893718, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4541322926184893718, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4541322926184893718, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4541322926184893718, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4541322926184893718, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4541322926184893718, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4541322926184893718, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4541322926184893718, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
 --- !u!1 &900396448
 GameObject:
   m_ObjectHideFlags: 0
@@ -1203,7 +1272,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Button
+  m_text: 'Load
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1283,6 +1354,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1067331831}
   m_CullTransparentMesh: 1
+--- !u!1 &1161135154
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1161135156}
+  - component: {fileID: 1161135155}
+  m_Layer: 0
+  m_Name: SaveLoadJuego
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1161135155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1161135154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27a9161921e44f844a692cba99fe7d87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveLoadJuego
+  _spawnPlantas: {fileID: 651937053}
+  _spawnZombies: {fileID: 651937054}
+--- !u!4 &1161135156
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1161135154}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 247.08865, y: 122.27331, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1175352534
 GameObject:
   m_ObjectHideFlags: 0
@@ -1340,7 +1457,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Button
+  m_text: Save
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2083,6 +2200,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1847015506}
   m_CullTransparentMesh: 1
+--- !u!114 &1899324257 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5000143625857685825, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
+  m_PrefabInstance: {fileID: 775427698}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f440906b4812734db1056e63a58402b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieScripts
 --- !u!1 &1980175846
 GameObject:
   m_ObjectHideFlags: 0
@@ -4087,7 +4215,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 849, y: -569}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2067143408
@@ -4133,7 +4261,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2067143409}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1161135155}
+        m_TargetAssemblyTypeName: SaveLoadJuego, Assembly-CSharp
+        m_MethodName: Load
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2067143409
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4184,3 +4324,5 @@ SceneRoots:
   - {fileID: 1454671488}
   - {fileID: 1547407543}
   - {fileID: 217374598}
+  - {fileID: 775427698}
+  - {fileID: 1161135156}
