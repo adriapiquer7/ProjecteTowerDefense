@@ -19,11 +19,13 @@ public class UIInventoryDisplay : MonoBehaviour
         private void Awake()
         {
             _inventoryController.OnDisplayPlantas += DisplayTurrets;
+            _inventoryController.OnDisplayMoney += DisplayMoney;
         }
 
         private void OnDestroy()
         {
             _inventoryController.OnDisplayPlantas -= DisplayTurrets;
+            _inventoryController.OnDisplayMoney -= DisplayMoney;        
         }
 
         private void DisplayTurrets(SOPlantaBase[] plantas)

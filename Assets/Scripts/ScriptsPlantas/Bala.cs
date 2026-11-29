@@ -14,5 +14,8 @@ public class Bala : MonoBehaviour
         Debug.Log("Entrat");
 
     }
-
+    void OnBecameInvisible()
+    {
+        Destroy(gameObject);
+    }
 }

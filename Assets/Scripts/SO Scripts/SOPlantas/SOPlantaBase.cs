@@ -27,4 +27,7 @@ public class SOPlantaBase : ScriptableObject
     [SerializeField]
     private GameObject _proyectil;
     public GameObject Bala => _proyectil;
+    [SerializeField]
+    private int _soles;
+    public int Soles => _soles;
 }

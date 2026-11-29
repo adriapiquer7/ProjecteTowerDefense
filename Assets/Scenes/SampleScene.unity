@@ -347,67 +347,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &180664603
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 3093107964784723749, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
-      propertyPath: m_Name
-      value: ZombieBase
-      objectReference: {fileID: 0}
-    - target: {fileID: 4541322926184893718, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 18.74
-      objectReference: {fileID: 0}
-    - target: {fileID: 4541322926184893718, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.81419086
-      objectReference: {fileID: 0}
-    - target: {fileID: 4541322926184893718, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4541322926184893718, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4541322926184893718, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4541322926184893718, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4541322926184893718, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4541322926184893718, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4541322926184893718, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4541322926184893718, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7544412828215572510, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
-      propertyPath: _speed
-      value: -0.8
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
 --- !u!1 &272538824
 GameObject:
   m_ObjectHideFlags: 0
@@ -832,8 +771,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b4b69b6a2df879a45b4ac83edb4399cd, type: 2}
   - {fileID: 11400000, guid: 74a72b0dd4c436e4d855b79aa48e8bf3, type: 2}
   - {fileID: 11400000, guid: 6da81731aae5932449f46d0e931320d3, type: 2}
-  _moneyText: {fileID: 1847015508}
-  _money: {fileID: 11400000, guid: 2d297cfbffd1ef24dabaf2d7aa350799, type: 2}
+  _money: 200
 --- !u!114 &651937054
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -857,7 +795,7 @@ MonoBehaviour:
   _zombieMax: 20
   _hasGuanyat: {fileID: 52188357}
   _textEnemigos: {fileID: 272538826}
-  z: {fileID: 904260613}
+  z: {fileID: 0}
 --- !u!1 &900396448
 GameObject:
   m_ObjectHideFlags: 0
@@ -903,17 +841,6 @@ Transform:
   - {fileID: 1980175847}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &904260613 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5000143625857685825, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
-  m_PrefabInstance: {fileID: 180664603}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2f440906b4812734db1056e63a58402b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ZombieScripts
 --- !u!1 &956122490
 GameObject:
   m_ObjectHideFlags: 0
@@ -3502,6 +3429,5 @@ SceneRoots:
   - {fileID: 651937052}
   - {fileID: 122922119}
   - {fileID: 900396450}
-  - {fileID: 180664603}
   - {fileID: 1454671488}
   - {fileID: 1547407543}

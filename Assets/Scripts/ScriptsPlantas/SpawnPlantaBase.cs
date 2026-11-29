@@ -12,16 +12,15 @@ public class SpawnPlantaBase : MonoBehaviour
     [Header("Input")]
     private InputSystem_Actions _inputactions;
     [Header("Funcionalitat")]
-    [SerializeField] private GameObject _prefabPlanta;
-    [SerializeField] private SOPlantaBase[] _plantas;
-    [SerializeField]
-    private TextMeshProUGUI _moneyText;
-
+    [SerializeField] 
+    private GameObject _prefabPlanta;
+    [SerializeField] 
+    private SOPlantaBase[] _plantas;
     private SOPlantaBase _plantToBuild;
 
     private bool _building = false;
     [SerializeField]
-    private SOInt _money;
+    private int _money = 100;
     public event Action<int> OnDisplayMoney;    
     public event Action<SOPlantaBase[]> OnDisplayPlantas;
     int[,] jardin = new int[5, 18];
@@ -31,27 +30,26 @@ public class SpawnPlantaBase : MonoBehaviour
     {
         _inputactions = new InputSystem_Actions();
         _tilemapManager = GetComponent<TileMapManager>();
-
-        PlantaBaseBehaviour.OnDead += PlantaDestroyed;
     }
 
     void Start()
     {
-        DisplayMoney(_money.Value);
+        OnDisplayMoney?.Invoke(_money);
         OnDisplayPlantas?.Invoke(_plantas);
     }
 
     void OnEnable()
     {
-        _money.OnValueChanged += OnDisplayMoney;
         _inputactions.UI.Enable();
+        PlantaBaseBehaviour.OnDead += PlantaDestroyed;
+        PlantaBaseBehaviour.OnSolesGenerados += AddMoney;
     }
 
     void OnDisable()
     {
-        _money.OnValueChanged -= OnDisplayMoney;
         _inputactions.UI.Disable();
         PlantaBaseBehaviour.OnDead -= PlantaDestroyed;
+        PlantaBaseBehaviour.OnSolesGenerados -= AddMoney;
     }
 
     void Update()
@@ -62,7 +60,7 @@ public class SpawnPlantaBase : MonoBehaviour
 
     public void OnBuild(SOPlantaBase planta)
     {
-        if(_money.Value<=planta.Cost)
+        if(_money<planta.Cost)
             return;
         
         _building = true;
@@ -125,16 +123,18 @@ public class SpawnPlantaBase : MonoBehaviour
 
     public bool TryPurchase(SOPlantaBase item)
     {
-        if (item.Cost <= _money.Value)
+        if (item.Cost <= _money)
         {
-            _money.Value -= item.Cost;
+            _money-= item.Cost;
+            OnDisplayMoney?.Invoke(_money);
             return true;
         }
 
         return false;
     }
-    private void DisplayMoney(int money)
+    public void AddMoney(int amount)
     {
-        _moneyText.text = money.ToString();
+        _money += amount;
+        OnDisplayMoney?.Invoke(_money);
     }
 }
