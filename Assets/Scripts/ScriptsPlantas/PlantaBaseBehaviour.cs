@@ -5,7 +5,7 @@ using UnityEngine;
 public class PlantaBaseBehaviour : MonoBehaviour
 {
     [SerializeField]
-    private string _nom;
+    public string _nom;
     [SerializeField]
     private float _dany;
     [SerializeField]

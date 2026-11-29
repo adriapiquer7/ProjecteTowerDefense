@@ -17,13 +17,13 @@ public class SpawnZombieBase : MonoBehaviour
 
     [SerializeField] private int _zombieMax = 20;
 
-    private int _contZombie = 0;
+    public int _contZombie = 0;
 
-    private int _totalZombie = 30;
+    public int _totalZombie = 30;
 
     private float _time = 0;
 
-    private float _tempsEntreZombies = 20f;
+    public float _tempsEntreZombies = 20f;
 
     private Vector3Int posicio;
 
@@ -118,7 +118,40 @@ public class SpawnZombieBase : MonoBehaviour
 
     }
 
+    public void BorrarZombies()
+    {    
+        ZombieScripts[] zombie = FindObjectsByType<ZombieScripts>(FindObjectsSortMode.None);
+        //Aqui he usado IA para poder encontrar los objetos;
 
+        for (int i = 0; i < zombie.Length; i++)
+        {
+            Destroy(zombie[i].gameObject);
+        }
 
+        LlistaZombies.Clear();
+    }
 
+    public void CrearZombieGuardat(string nom, float vida, Vector3 posicio)
+    {
+    for (int i = 0; i < _zombies.Length; i++)
+    {
+        if (_zombies[i].Nom == nom)
+        {
+            ZombieScripts zombie = Instantiate(_prefabZombie);
+            zombie.Iniciar(posicio, _zombies[i]);
+            zombie._vida = vida;
+            zombie.OnZombieHaMort += EnemicKO;
+            LlistaZombies.Add(zombie);
+        }
+    }
+    }
+
+    public void RestaurarContadores(int cont, int total, float temps)
+    {
+        _contZombie = cont;
+        _totalZombie = total;
+        _tempsEntreZombies = temps;
+        _textEnemigos.text = "Enemigos eliminados:" + _totalZombie;
+        _hasGuanyat.enabled = (_totalZombie == 0);
+    }
 }

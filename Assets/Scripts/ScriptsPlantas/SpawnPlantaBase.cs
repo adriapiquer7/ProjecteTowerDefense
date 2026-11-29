@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
+using UnityEditor.Overlays;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
@@ -20,10 +22,11 @@ public class SpawnPlantaBase : MonoBehaviour
 
     private bool _building = false;
     [SerializeField]
-    private int _money = 100;
+    public int _money = 100;
     public event Action<int> OnDisplayMoney;    
     public event Action<SOPlantaBase[]> OnDisplayPlantas;
     int[,] jardin = new int[5, 18];
+    private List<PlantaBaseBehaviour> _plantasCreadas = new();
     
     private TileMapManager _tilemapManager;
     private void Awake()
@@ -95,7 +98,9 @@ public class SpawnPlantaBase : MonoBehaviour
                     return;
                 }
                 GameObject planta = Instantiate(_prefabPlanta);
-                planta.GetComponent<PlantaBaseBehaviour>().Iniciar(posicioSpawn, _plantToBuild);
+                PlantaBaseBehaviour pb = planta.GetComponent<PlantaBaseBehaviour>();
+                pb.Iniciar(posicioSpawn, _plantToBuild);
+                _plantasCreadas.Add(pb);
                 jardin[cellPosition.y*-1,cellPosition.x]=1;
                 
                 OnCancelBuilding(default);
@@ -136,5 +141,45 @@ public class SpawnPlantaBase : MonoBehaviour
     {
         _money += amount;
         OnDisplayMoney?.Invoke(_money);
+    }
+
+    public void BorrarPlantas()
+    {
+        PlantaBaseBehaviour[] plantas = FindObjectsByType<PlantaBaseBehaviour>(FindObjectsSortMode.None);
+        //Aqui he usado IA para poder encontrar los objetos
+
+        
+        for (int i = 0; i < plantas.Length; i++)
+        {
+            Destroy(plantas[i].gameObject);
+        }
+
+        //Esto es para limpiar la matriz para poder cargar la partida
+        for (int f = 0; f < 5; f++)
+            for (int c = 0; c < 18; c++)
+                jardin[f, c] = 0;
+    }
+
+    public void CrearPlantaGuardada(string nom, Vector3 posicio)
+    {
+        for (int i = 0; i < _plantas.Length; i++)
+        {
+            if (_plantas[i].Nom == nom)
+            {
+                GameObject planta = Instantiate(_prefabPlanta);
+                planta.GetComponent<PlantaBaseBehaviour>().Iniciar(posicio, _plantas[i]);
+
+                posicio.z = 0;
+                Vector3Int cell = _tilemap.WorldToCell(posicio);
+                jardin[cell.y * -1, cell.x] = 1;
+            }
+        }
+    }
+
+    public void SetMoney(int dataMoney)
+    {
+        
+        _money = dataMoney;
+
     }
 }

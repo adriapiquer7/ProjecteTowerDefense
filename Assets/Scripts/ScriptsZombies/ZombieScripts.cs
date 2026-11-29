@@ -6,7 +6,7 @@ public class ZombieScripts : MonoBehaviour
 
     private Rigidbody2D _rigidbody2D;
 
-    private string _nom;
+    public string _nom;
 
     public float _vida;
 
@@ -73,7 +73,5 @@ public class ZombieScripts : MonoBehaviour
         }
 
     }
-
-
 
 }
