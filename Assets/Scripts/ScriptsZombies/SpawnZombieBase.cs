@@ -15,15 +15,9 @@ public class SpawnZombieBase : MonoBehaviour
 
     [SerializeField] private ZombieScripts _prefabZombie;
     [SerializeField] private SOZombiesItems[] _zombies;
-    [SerializeField] 
-    private ZombieScripts _prefabZombie;
-    [SerializeField] 
-    private SOZombiesItems[] _zombies;
 
     [SerializeField] 
     private ZombieScripts[] _zombiRonda;
-
-    private int _zombieMax;
 
     [SerializeField] 
     private int _zombieMax = 20;
