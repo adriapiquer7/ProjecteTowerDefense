@@ -15,10 +15,18 @@ public class SpawnZombieBase : MonoBehaviour
 
     [SerializeField] private ZombieScripts _prefabZombie;
     [SerializeField] private SOZombiesItems[] _zombies;
+    [SerializeField] 
+    private ZombieScripts _prefabZombie;
+    [SerializeField] 
+    private SOZombiesItems[] _zombies;
 
-    [SerializeField] private ZombieScripts[] _zombiRonda;
+    [SerializeField] 
+    private ZombieScripts[] _zombiRonda;
 
     private int _zombieMax;
+
+    [SerializeField] 
+    private int _zombieMax = 20;
 
     public int _contZombie = 0;
 
@@ -35,6 +43,32 @@ public class SpawnZombieBase : MonoBehaviour
 
     [SerializeField]
     private TextMeshProUGUI _textEnemigos;
+    [SerializeField]
+    private TextMeshProUGUI _hasPerdut;
+
+    private bool _partidaAcabada = false;
+
+    void OnEnable()
+    {
+        FinalJardin.OnZombieLlegaFinal += GameOver;
+    }
+
+    void OnDisable()
+    {
+        FinalJardin.OnZombieLlegaFinal -= GameOver;
+    }
+
+    private void GameOver()
+    {
+        if (_partidaAcabada)
+            return;
+
+        _partidaAcabada = true;
+        StopAllCoroutines();
+        _hasPerdut.gameObject.SetActive(true);
+        _hasPerdut.enabled = true;
+        Time.timeScale = 0f;
+    }
 
 
     private ZombieScripts CrearZombies()
@@ -93,11 +127,11 @@ public class SpawnZombieBase : MonoBehaviour
 
     void Start()
     {
-
         _zombieMax = _ronda._maxZombie;
         _totalZombie = _ronda.TotalZombie;
         _tempsEntreZombies = _ronda.TempsEntreZombie;
 
+        Time.timeScale = 1f;
         StartCoroutine(GenerarZombiesRutina());
         _textEnemigos.text = "Enemigos eliminados:"+ _totalZombie;
     }
