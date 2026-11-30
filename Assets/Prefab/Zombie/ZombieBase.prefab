@@ -85,7 +85,7 @@ SpriteRenderer:
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: -9095717837082945937, guid: 207ee8102dd4143d288186ef0be518ee, type: 3}
-  m_Color: {r: 0, g: 1, b: 0.5659299, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -170,4 +170,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f440906b4812734db1056e63a58402b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieScripts
+  _nom: 
+  _vida: 0
   _velocitat: 0
+  _tempsEntreAtacs: 1

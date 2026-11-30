@@ -33,6 +33,7 @@ public class ZombieScripts : MonoBehaviour
     public void Awake()
     {
         _rigidbody2D = GetComponent<Rigidbody2D>();
+        _spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     public void Iniciar(Vector3 posicio, SOZombiesItems info)
@@ -43,6 +44,7 @@ public class ZombieScripts : MonoBehaviour
         _dany=info.Dany;
         _velocitat=info.Velocitat;
         _sprite=info.Imatge;
+        _spriteRenderer.sprite = _sprite;
         _animator=info.Animacio;
         //_spriteRenderer.sprite = _sprite;
         _rigidbody2D.linearVelocityX = -_velocitat;
