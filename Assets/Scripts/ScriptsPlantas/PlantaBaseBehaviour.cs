@@ -40,6 +40,7 @@ public class PlantaBaseBehaviour : MonoBehaviour
     {
         transform.position=posicio;
         _nom=info.Nom;
+        _vida = info.Vida;
         _dany=info.Dany;
         _velocitat=info.Velocitat; //cada quant dispara
         _sprite=info.Imatge;
