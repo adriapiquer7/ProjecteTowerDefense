@@ -15,4 +15,4 @@ MonoBehaviour:
   _rondaId: 1
   _totalZombie: 30
   _maxZombie: 10
-  _tempsEntreZombies: 3
+  _tempsEntreZombies: 6

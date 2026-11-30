@@ -25,6 +25,8 @@ public class PlantaBaseBehaviour : MonoBehaviour
     
     private SpriteRenderer _spriteRenderer;
     private float _tempsTranscurrit;
+    [SerializeField]
+    private SpawnPlantaBase spawnPlantaBase;
 
     public static event Action<Vector3> OnDead;
     public static event Action<int> OnSolesGenerados;
@@ -89,8 +91,9 @@ public class PlantaBaseBehaviour : MonoBehaviour
 
         if(_vida <= 0)
         {
-            
+            Vector3 posicio = transform.position;
             Destroy(gameObject);
+            spawnPlantaBase.PlantaDestroyed(posicio);
         }
 
     }

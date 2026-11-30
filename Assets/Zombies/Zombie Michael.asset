@@ -16,5 +16,5 @@ MonoBehaviour:
   _vida: 100
   _velocitat: 0.65
   _dany: 15
-  _sprite: {fileID: 0}
+  _sprite: {fileID: 3122859666585403997, guid: d1a9c3d4bca8bae44904858b1776fc3d, type: 3}
   _animator: {fileID: 0}

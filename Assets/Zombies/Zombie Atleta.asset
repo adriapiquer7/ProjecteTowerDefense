@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SOZombiesItems
   _nom: Zombie Atleta
   _vida: 200
-  _velocitat: 1
+  _velocitat: 0.5
   _dany: 25
-  _sprite: {fileID: 0}
+  _sprite: {fileID: 4174866431905101710, guid: d1a9c3d4bca8bae44904858b1776fc3d, type: 3}
   _animator: {fileID: 0}

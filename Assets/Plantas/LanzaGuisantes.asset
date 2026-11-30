@@ -20,3 +20,4 @@ MonoBehaviour:
   _sprite: {fileID: -1842919482373322675, guid: 01bd3cfb5ff63284fb1545c404972a41, type: 3}
   "_for\xE7aDispar": 8
   _proyectil: {fileID: 5852880022349637456, guid: 0a576c113ab352b45a51cccf8af11ea1, type: 3}
+  _soles: 0

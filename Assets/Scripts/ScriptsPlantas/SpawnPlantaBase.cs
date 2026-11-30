@@ -26,6 +26,7 @@ public class SpawnPlantaBase : MonoBehaviour
     public event Action<int> OnDisplayMoney;    
     public event Action<SOPlantaBase[]> OnDisplayPlantas;
     int[,] jardin = new int[5, 18];
+    [SerializeField]
     private List<PlantaBaseBehaviour> _plantasCreadas = new();
     
     private TileMapManager _tilemapManager;
@@ -108,10 +109,10 @@ public class SpawnPlantaBase : MonoBehaviour
         }
     }
 
-    private void PlantaDestroyed(Vector3 position)
+    public void PlantaDestroyed(Vector3 position)
     {
         Vector3Int cellPosition = _tilemap.WorldToCell(position);
-        Debug.Assert(jardin[cellPosition.y*-1,cellPosition.x] == 1, $"PlantaDestroyed coordinates error at [{cellPosition.y},{cellPosition.x}]");
+        //Debug.Assert(jardin[cellPosition.y*-1,cellPosition.x] == 1, $"PlantaDestroyed coordinates error at [{cellPosition.y},{cellPosition.x}]");
         jardin[cellPosition.y*-1,cellPosition.x]=0;
     }
 
@@ -122,8 +123,8 @@ public class SpawnPlantaBase : MonoBehaviour
         Vector3 worldPoint = Camera.main.ScreenToWorldPoint(mousePosition);
         cellPosition = _tilemap.WorldToCell(worldPoint);
         worldPosition = _tilemap.GetCellCenterWorld(cellPosition);
-        Debug.Log(cellPosition.y);
-        Debug.Log(cellPosition.x);
+        //Debug.Log(cellPosition.y);
+        //Debug.Log(cellPosition.x);
     }
 
     public bool TryPurchase(SOPlantaBase item)

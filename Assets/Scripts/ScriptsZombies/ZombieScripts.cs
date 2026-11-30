@@ -47,7 +47,6 @@ public class ZombieScripts : MonoBehaviour
         _sprite=info.Imatge;
         _spriteRenderer.sprite = _sprite;
         _animator=info.Animacio;
-        //_spriteRenderer.sprite = _sprite;
         _rigidbody2D.linearVelocityX = -_velocitat;
     }
 
@@ -55,29 +54,20 @@ public class ZombieScripts : MonoBehaviour
     {
         if (collision.gameObject.layer == LayerMask.NameToLayer("Pajaros"))
         {
-            Console.WriteLine("Es un pajaro");
+            //Console.WriteLine("Es un pajaro");
             _rigidbody2D.linearVelocityX = -_velocitat;
 
             PlantaBaseBehaviour pajaro = collision.gameObject.GetComponent<PlantaBaseBehaviour>();
             
             if (pajaro != null)
             {
-                
                 _objectiu = pajaro;
                 _atacant = true;
                 _tempsAtac = 0;
                 _rigidbody2D.linearVelocityX = 0;
-
-
-
             }
-
-            StartCoroutine(Atacar(pajaro));
-            
-                    
+            StartCoroutine(Atacar(pajaro));           
         }
-
-        
     }
 
     private IEnumerator Atacar(PlantaBaseBehaviour pajaro)

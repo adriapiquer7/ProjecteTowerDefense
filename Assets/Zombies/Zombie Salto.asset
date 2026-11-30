@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SOZombiesItems
   _nom: Zombie Vertiga
   _vida: 120
-  _velocitat: 0.9
+  _velocitat: 0.7
   _dany: 15
-  _sprite: {fileID: 0}
+  _sprite: {fileID: 75903289641227606, guid: d1a9c3d4bca8bae44904858b1776fc3d, type: 3}
   _animator: {fileID: 0}
