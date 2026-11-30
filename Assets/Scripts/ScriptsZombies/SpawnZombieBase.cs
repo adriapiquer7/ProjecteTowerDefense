@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -28,9 +29,9 @@ public class SpawnZombieBase : MonoBehaviour
 
     public int _totalZombie;
 
-    private float _time = 0;
-
     public float _tempsEntreZombies;
+
+    private int _total = 0;
 
     private Vector3Int posicio;
 
@@ -74,8 +75,9 @@ public class SpawnZombieBase : MonoBehaviour
 
     private IEnumerator GenerarZombiesRutina()
     {
-        while (_contZombie < _zombieMax)
+        while (LlistaZombies.Count() != _zombieMax)
         {
+            if(_contZombie < _zombieMax) {
             z = CrearZombies();
             
             if(z != null)
@@ -83,7 +85,8 @@ public class SpawnZombieBase : MonoBehaviour
                 LlistaZombies.Add(z);
                 z.OnZombieHaMort += EnemicKO;
             }
-
+            
+            }
             yield return new WaitForSeconds(_tempsEntreZombies);
         }
     }
