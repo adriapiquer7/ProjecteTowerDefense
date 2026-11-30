@@ -1009,7 +1009,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   _tilemap: {fileID: 1980175849}
-  _ronda: {fileID: 0}
+  _ronda: {fileID: 11400000, guid: 746a93bccdec5d146808c5ee29e2ed1b, type: 2}
   _prefabZombie: {fileID: 5000143625857685825, guid: 477dcfae94a13774bbf2fbd90297679f, type: 3}
   _zombies:
   - {fileID: 11400000, guid: afb3fe960d926ec4d90b50f132fd9e9d, type: 2}
@@ -1017,13 +1017,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 685f304facf828344b0b96674802b885, type: 2}
   - {fileID: 11400000, guid: f5ed856b97cbc42479fe8f2e7176841c, type: 2}
   _zombiRonda: []
-  _zombieMax: 0
   _contZombie: 0
   _totalZombie: 30
   _tempsEntreZombies: 20
   _hasGuanyat: {fileID: 52188357}
   _textEnemigos: {fileID: 272538826}
-  _hasPerdut: {fileID: 1265130154}
   z: {fileID: 1899324257}
 --- !u!1001 &775427698
 PrefabInstance:
