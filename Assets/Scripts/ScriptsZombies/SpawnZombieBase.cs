@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -27,8 +28,6 @@ public class SpawnZombieBase : MonoBehaviour
     public int _contZombie = 0;
 
     public int _totalZombie;
-
-    private float _time = 0;
 
     public float _tempsEntreZombies;
 
@@ -100,8 +99,8 @@ public class SpawnZombieBase : MonoBehaviour
 
     private IEnumerator GenerarZombiesRutina()
     {
-        while (_contZombie < _zombieMax)
-        {
+
+            if(_contZombie < _zombieMax) {
             z = CrearZombies();
             
             if(z != null)
@@ -109,9 +108,9 @@ public class SpawnZombieBase : MonoBehaviour
                 LlistaZombies.Add(z);
                 z.OnZombieHaMort += EnemicKO;
             }
-
+            
+            }
             yield return new WaitForSeconds(_tempsEntreZombies);
-        }
     }
 
     List<ZombieScripts> LlistaZombies = new List<ZombieScripts>();
@@ -132,7 +131,7 @@ public class SpawnZombieBase : MonoBehaviour
     {
         
         Debug.Log("Enemc Ko");
-     _totalZombie--;
+        _totalZombie--;
 
     _textEnemigos.text = "Enemigos restantes:"+ _totalZombie;
 
@@ -186,6 +185,9 @@ public class SpawnZombieBase : MonoBehaviour
         _totalZombie = total;
         _tempsEntreZombies = temps;
         _textEnemigos.text = "Enemigos eliminados:" + _totalZombie;
-        _hasGuanyat.enabled = (_totalZombie == 0);
+        if(_totalZombie == 0)
+        {
+            _hasGuanyat.enabled = true;
+        }
     }
 }
