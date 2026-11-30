@@ -85,11 +85,6 @@ public class SpawnZombieBase : MonoBehaviour
         int op = Random.Range(0,_zombies.Length);
         ZombieScripts zombie = Instantiate(_prefabZombie);
         zombie.GetComponent<ZombieScripts>().Iniciar(posicio ,_zombies[op]);
-        
-        if (_tempsEntreZombies >= 4)
-        {
-            _tempsEntreZombies-=1f;
-        }
 
         return zombie;
     }
@@ -139,7 +134,7 @@ public class SpawnZombieBase : MonoBehaviour
         Debug.Log("Enemc Ko");
      _totalZombie--;
 
-    _textEnemigos.text = "Enemigos eliminados:"+ _totalZombie;
+    _textEnemigos.text = "Enemigos restantes:"+ _totalZombie;
 
     if(_totalZombie == 0)
         {

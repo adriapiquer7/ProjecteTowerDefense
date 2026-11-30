@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class ZombieScripts : MonoBehaviour
@@ -50,24 +51,6 @@ public class ZombieScripts : MonoBehaviour
         _rigidbody2D.linearVelocityX = -_velocitat;
     }
 
-    void Update()
-    {
-        
-        if(_atacant && _objectiu != null)
-        {
-
-            if (_tempsAtac >= _tempsEntreAtacs)
-            {
-                _tempsAtac = 0;
-                _objectiu.HacerDano(_dany);
-            }
-
-        }
-
-        _tempsAtac += Time.deltaTime;
-
-    }
-
     void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.layer == LayerMask.NameToLayer("Pajaros"))
@@ -85,10 +68,26 @@ public class ZombieScripts : MonoBehaviour
                 _tempsAtac = 0;
                 _rigidbody2D.linearVelocityX = 0;
 
+
+
             }
+
+            StartCoroutine(Atacar(pajaro));
+            
+                    
         }
 
         
+    }
+
+    private IEnumerator Atacar(PlantaBaseBehaviour pajaro)
+    {
+        while (pajaro != null)
+        {
+            pajaro.HacerDano(_dany);
+
+            yield return new WaitForSeconds(0.1f);
+        }
     }
 
     void OnCollisionExit2D(Collision2D collision)
