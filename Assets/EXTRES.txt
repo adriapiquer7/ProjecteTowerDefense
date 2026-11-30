@@ -1,0 +1,16 @@
+EXTRES DEL PROJECTE - Plants vs Zombies (Unity)
+================================================
+
+1. IA dels enemics
+   - Que s'ha fet: els zombies tenen un comportament propi segons el que es troben pel cami.
+       * Avancen cap al final del jardi a la velocitat definida al seu ScriptableObject.
+       * Quan xoquen amb una planta (capa "Pajaros") s'aturen i la ataquen de forma continuada amb una corrutina, fent-li mal fins que la planta mor.
+       * Quan la planta desapareix o deixen de col·lisionar amb ella, reprenen la marxa.
+       * Cada zombie apareix en una fila aleatoria i amb un tipus aleatori triat entre els SO de zombies disponibles.
+       * Si un zombie arriba al final del jardi, es detecta i es dispara la derrota.
+   - On es troba:
+       * ZombieScripts.cs -> Iniciar(), OnCollisionEnter2D(), Atacar() (corrutina), OnCollisionExit2D()
+       * SpawnZombieBase.cs -> CrearZombies() (fila i tipus aleatoris) i GameOver()
+       * FinalJardin.cs -> detecta l'arribada al final del jardi
+       * SOZombiesItems.cs -> dades de cada tipus de zombie (vida, dany, velocitat)
+       * Edit > Project Settings > Physics 2D > Layer Collision Matrix (capes Zombie, Pajaros i FinalJoc)
