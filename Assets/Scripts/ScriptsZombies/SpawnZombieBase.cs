@@ -31,8 +31,6 @@ public class SpawnZombieBase : MonoBehaviour
 
     public float _tempsEntreZombies;
 
-    private int _total = 0;
-
     private Vector3Int posicio;
 
     [SerializeField]
@@ -75,8 +73,7 @@ public class SpawnZombieBase : MonoBehaviour
 
     private IEnumerator GenerarZombiesRutina()
     {
-        while (LlistaZombies.Count() != _zombieMax)
-        {
+
             if(_contZombie < _zombieMax) {
             z = CrearZombies();
             
@@ -88,7 +85,6 @@ public class SpawnZombieBase : MonoBehaviour
             
             }
             yield return new WaitForSeconds(_tempsEntreZombies);
-        }
     }
 
     List<ZombieScripts> LlistaZombies = new List<ZombieScripts>();
@@ -108,7 +104,7 @@ public class SpawnZombieBase : MonoBehaviour
     {
         
         Debug.Log("Enemc Ko");
-     _totalZombie--;
+        _totalZombie--;
 
     _textEnemigos.text = "Enemigos restantes:"+ _totalZombie;
 
@@ -162,6 +158,9 @@ public class SpawnZombieBase : MonoBehaviour
         _totalZombie = total;
         _tempsEntreZombies = temps;
         _textEnemigos.text = "Enemigos eliminados:" + _totalZombie;
-        _hasGuanyat.enabled = (_totalZombie == 0);
+        if(_totalZombie == 0)
+        {
+            _hasGuanyat.enabled = true;
+        }
     }
 }
