@@ -25,9 +25,6 @@ public class PlantaBaseBehaviour : MonoBehaviour
     
     private SpriteRenderer _spriteRenderer;
     private float _tempsTranscurrit;
-    [SerializeField]
-    private SpawnPlantaBase spawnPlantaBase;
-
     public static event Action<Vector3> OnDead;
     public static event Action<int> OnSolesGenerados;
 
@@ -87,13 +84,16 @@ public class PlantaBaseBehaviour : MonoBehaviour
     public void HacerDano(float dany)
     {
         
+       if (_vida <= 0)
+        return;
+        /*Hem fet servir la IA perque ens donaba problemes quan hi habien dos zombies atacant a la planta 
+        d'aquesta manera evita que es torni a cridar a la corrutina del zombie*/
         _vida -= dany;
 
-        if(_vida <= 0)
+        if (_vida <= 0)
         {
-            Vector3 posicio = transform.position;
+            OnDead?.Invoke(transform.position);
             Destroy(gameObject);
-            spawnPlantaBase.PlantaDestroyed(posicio);
         }
 
     }

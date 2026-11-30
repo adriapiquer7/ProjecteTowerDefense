@@ -995,7 +995,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b4b69b6a2df879a45b4ac83edb4399cd, type: 2}
   - {fileID: 11400000, guid: 74a72b0dd4c436e4d855b79aa48e8bf3, type: 2}
   - {fileID: 11400000, guid: 6da81731aae5932449f46d0e931320d3, type: 2}
-  _money: 200
+  _money: 250
+  _plantasCreadas: []
 --- !u!114 &651937054
 MonoBehaviour:
   m_ObjectHideFlags: 0

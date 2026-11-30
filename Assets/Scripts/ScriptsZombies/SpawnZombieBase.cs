@@ -100,17 +100,16 @@ public class SpawnZombieBase : MonoBehaviour
     private IEnumerator GenerarZombiesRutina()
     {
 
-            if(_contZombie < _zombieMax) {
+        while (_zombieMax > _contZombie)
+        {
             z = CrearZombies();
-            
-            if(z != null)
+            if (z != null)
             {
                 LlistaZombies.Add(z);
                 z.OnZombieHaMort += EnemicKO;
             }
-            
-            }
             yield return new WaitForSeconds(_tempsEntreZombies);
+        }
     }
 
     List<ZombieScripts> LlistaZombies = new List<ZombieScripts>();

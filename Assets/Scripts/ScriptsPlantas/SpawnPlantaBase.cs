@@ -109,7 +109,7 @@ public class SpawnPlantaBase : MonoBehaviour
         }
     }
 
-    public void PlantaDestroyed(Vector3 position)
+    private void PlantaDestroyed(Vector3 position)
     {
         Vector3Int cellPosition = _tilemap.WorldToCell(position);
         //Debug.Assert(jardin[cellPosition.y*-1,cellPosition.x] == 1, $"PlantaDestroyed coordinates error at [{cellPosition.y},{cellPosition.x}]");
@@ -180,5 +180,6 @@ public class SpawnPlantaBase : MonoBehaviour
     public void SetMoney(int dataMoney)
     {
         _money = dataMoney;
+        OnDisplayMoney?.Invoke(_money);
     }
 }
